@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Flask instance folder
+instance/
+*.sqlite
+lost.db
+
+# Environment / virtualenv
+venv/
+.env
+.env.*
+
+# Pytest cache
+.pytest_cache/
+.pytest_cache/*
+
+# Flask uploads / static files
+app/static/uploads/
+*.log
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# MacOS / Linux system files
+.DS_Store
+Thumbs.db
+
+# Migrations
+migrations/

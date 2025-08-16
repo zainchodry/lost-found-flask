@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Post Found Item{% endblock %}
+{% block content %}
+<style>
+    .form-container {
+        max-width: 500px;
+        margin: 40px auto;
+        background: white;
+        padding: 25px 30px;
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .form-container h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 1.8rem;
+    }
+
+    .form-container label {
+        font-weight: 600;
+        color: #555;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .form-container input[type="text"],
+    .form-container textarea,
+    .form-container input[type="file"] {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        margin-bottom: 15px;
+        transition: border-color 0.2s ease;
+    }
+
+    .form-container input[type="text"]:focus,
+    .form-container textarea:focus,
+    .form-container input[type="file"]:focus {
+        border-color: #3498db;
+        outline: none;
+    }
+
+    .form-container textarea {
+        min-height: 100px;
+        resize: vertical;
+    }
+
+    .form-container input[type="submit"] {
+        width: 100%;
+        background: #3498db;
+        color: white;
+        border: none;
+        padding: 12px;
+        font-size: 1rem;
+        font-weight: bold;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+    }
+
+    .form-container input[type="submit"]:hover {
+        background: #2980b9;
+    }
+</style>
+
+<div class="form-container">
+    <h1>Post Found Item</h1>
+    <form method="POST" enctype="multipart/form-data">
+        {{ form.hidden_tag() }}
+    
+        <div>
+            {{ form.title.label }} <br>
+            {{ form.title(class="form-control") }}
+        </div>
+    
+        <div>
+            {{ form.description.label }} <br>
+            {{ form.description(class="form-control") }}
+        </div>
+    
+        <div>
+            {{ form.category.label }} <br>
+            {{ form.category(class="form-control") }}
+        </div>
+    
+        <div>
+            {{ form.city.label }} <br>
+            {{ form.city(class="form-control") }}
+        </div>
+    
+        <div>
+            {{ form.image.label }} <br>
+            {{ form.image(class="form-control") }}
+        </div>
+    
+        <div>
+            {{ form.submit(class="btn btn-primary") }}
+        </div>
+    </form>
+</div>
+{% endblock %}

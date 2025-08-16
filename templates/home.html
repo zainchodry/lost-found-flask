@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Home - Lost & Found{% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <h1 class="text-center">Welcome to Lost & Found</h1>
+    <p class="text-center lead">Helping people reconnect with their lost belongings.</p>
+
+    <div class="row mt-4">
+        <!-- Lost Items Section -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-warning">
+                    <h2 class="mb-0">Recently Lost Items</h2>
+                    <a href="{{ url_for('main.post_lost') }}" class="btn btn-sm btn-dark float-right">Post Lost Item</a>
+                </div>
+                <div class="card-body">
+                    {% if lost_items %}
+                        <div class="list-group">
+                            {% for item in lost_items %}
+                            <a href="{{ url_for('main.matches', item_id=item.id) }}" class="list-group-item list-group-item-action">
+                                <div class="d-flex justify-content-between">
+                                    <span class="badge badge-warning">Lost</span>
+                                    <small class="text-muted">{{ item.date_posted.strftime('%b %d, %Y') }}</small>
+                                </div>
+                                <h5 class="mt-2">{{ item.title }}</h5>
+                                <p class="mb-1">{{ item.description|truncate(100) }}</p>
+                                <small class="text-muted">Location: {{ item.city }}</small>
+                                {% if item.image %}
+                                <div class="mt-2">
+                                    <img src="{{ url_for('static', filename='uploads/' + item.image) }}" 
+                                         alt="{{ item.title }}" class="img-thumbnail" style="max-height: 100px;">
+                                </div>
+                                {% endif %}
+                            </a>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">No lost items posted yet.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Found Items Section -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h2 class="mb-0">Recently Found Items</h2>
+                    <a href="{{ url_for('main.post_found') }}" class="btn btn-sm btn-light float-right">Post Found Item</a>
+                </div>
+                <div class="card-body">
+                    {% if found_items %}
+                        <div class="list-group">
+                            {% for item in found_items %}
+                            <a href="{{ url_for('main.matches', item_id=item.id) }}" class="list-group-item list-group-item-action">
+                                <div class="d-flex justify-content-between">
+                                    <span class="badge badge-success">Found</span>
+                                    <small class="text-muted">{{ item.date_posted.strftime('%b %d, %Y') }}</small>
+                                </div>
+                                <h5 class="mt-2">{{ item.title }}</h5>
+                                <p class="mb-1">{{ item.description|truncate(100) }}</p>
+                                <small class="text-muted">Location: {{ item.city }}</small>
+                                {% if item.image %}
+                                <div class="mt-2">
+                                    <img src="{{ url_for('static', filename='uploads/' + item.image) }}" 
+                                         alt="{{ item.title }}" class="img-thumbnail" style="max-height: 100px;">
+                                </div>
+                                {% endif %}
+                            </a>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="alert alert-info">No found items posted yet.</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
